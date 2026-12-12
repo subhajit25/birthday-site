@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Background Balloons -->
+  <div class="bg-balloons" id="bgBalloons" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a href="#hero" class="logo">✨ Birthday Special</a>
+    <nav class="nav-links">
+      <a href="#cake">Cake</a>
+      <a href="#letter">Letter</a>
+      <a href="#balloons">Pop Game</a>
+      <a href="#gallery">Memories</a>
+      <a href="#wishes">Wishes</a>
+    </nav>
+  </header>
+
+  <!-- 1. Animated Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-card">
+      <span class="badge">🎉 It's Your Special Day</span>
+      <h1 class="hero-title">
+        Happy Birthday, <span class="highlight" id="personName">Alex</span>!
+      </h1>
+      <p class="typing-line">
+        <span id="typingText"></span><span class="cursor">|</span>
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="confettiBtn">🎊 Launch Confetti</button>
+        <a href="#cake" class="btn btn-outline">Start the Surprise ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Virtual Birthday Cake -->
+  <section class="section" id="cake">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Make a Wish</span>
+        <h2>Blow Out the Candles</h2>
+        <p id="cakeStatus">Tap or click each flame to blow out the candles!</p>
+      </div>
+
+      <div class="cake-stage">
+        <div class="cake">
+          <div class="candles" id="candlesContainer">
+            <div class="candle" data-lit="true"><span class="flame"></span></div>
+            <div class="candle" data-lit="true"><span class="flame"></span></div>
+            <div class="candle" data-lit="true"><span class="flame"></span></div>
+            <div class="candle" data-lit="true"><span class="flame"></span></div>
+            <div class="candle" data-lit="true"><span class="flame"></span></div>
+          </div>
+          <div class="cake-layer cake-top">
+            <div class="icing"></div>
+          </div>
+          <div class="cake-layer cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="relightBtn">🔥 Relight Candles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Digital Envelope & Personal Letter -->
+  <section class="section alt-bg" id="letter">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">A Note For You</span>
+        <h2>Open Your Birthday Letter</h2>
+        <p>Click the wax seal to open the envelope.</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body"></div>
+          <button class="wax-seal" id="openLetterBtn" aria-label="Open Letter">💌</button>
+          <div class="letter-paper">
+            <h3>Dear Alex,</h3>
+            <p>
+              Wishing you a year filled with laughter, unforgettable adventures,
+              and everything that makes you smile. Thank you for always bringing
+              warmth and good energy wherever you go.
+            </p>
+            <p>
+              May every dream you chase this year turn into something amazing.
+              Here's to celebrating you today and always!
+            </p>
+            <p class="signature">— With love, Your Friend ✨</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Pop the Balloons Mini-Game -->
+  <section class="section" id="balloons">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Mini-Game</span>
+        <h2>Pop the Balloons</h2>
+        <p>Pop all <span id="balloonTotal">6</span> balloons to reveal hidden birthday messages!</p>
+      </div>
+
+      <div class="balloon-grid" id="balloonGameGrid"></div>
+
+      <div class="message-reveal-box" id="poppedMessageBox">
+        Pop a balloon above to see what's inside 🎈
+      </div>
+      <div class="center-action">
+        <button class="btn btn-outline btn-sm" id="resetBalloonsBtn">🔄 Reset Balloons</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Polaroid Memory Gallery -->
+  <section class="section alt-bg" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Throwbacks</span>
+        <h2>Memory Gallery</h2>
+        <p>Click any Polaroid to view it closer.</p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid">
+        <figure class="polaroid" style="--tilt: -3deg">
+          <img
+            src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80"
+            alt="Celebration lights"
+          />
+          <figcaption>
+            <span class="polaroid-caption">Best night ever ✨</span>
+            <span class="polaroid-date">Oct 2025</span>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--tilt: 2.5deg">
+          <img
+            src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80"
+            alt="Colorful balloons"
+          />
+          <figcaption>
+            <span class="polaroid-caption">Always bringing the fun</span>
+            <span class="polaroid-date">Jan 2026</span>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--tilt: -2deg">
+          <img
+            src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=600&q=80"
+            alt="Birthday sparkler"
+          />
+          <figcaption>
+            <span class="polaroid-caption">Golden hour vibes</span>
+            <span class="polaroid-date">May 2026</span>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--tilt: 3deg">
+          <img
+            src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80"
+            alt="Cheers together"
+          />
+          <figcaption>
+            <span class="polaroid-caption">Here's to many more!</span>
+            <span class="polaroid-date">Aug 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Reasons / Wishes Flip-Card Wall -->
+  <section class="section" id="wishes">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Wishes Wall</span>
+        <h2>Reasons You're Awesome</h2>
+        <p>Tap or click any card to flip it over.</p>
+      </div>
+
+      <div class="wishes-grid" id="wishesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ for an unforgettable birthday.</p>
+  </footer>
+
+  <!-- Lightbox Modal for Polaroids -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Floating Music Toggle Button -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle birthday music">
+    <span class="music-icon" id="musicIcon">🎵</span>
+    <span class="music-label" id="musicLabel">Play Music</span>
+  </button>
+
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
